@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-deep:   #1a0a0f;
+    --bg-mid:    #2a1020;
+    --blush:     #f2c4ce;
+    --rose-gold: #c8748a;
+    --cream:     #fff5f7;
+    --lavender:  #e8d5f0;
+    --soft-white:#fde8ee;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-deep);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── Canvas layers ── */
+  #butterfly-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Scenes ── */
+  .scene {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    z-index: 1;
+  }
+
+  /* ── SCENE 0: Name Entry ── */
+  #scene-0 {
+    background: radial-gradient(ellipse at 50% 55%, #3d1030 0%, var(--bg-deep) 70%);
+  }
+  .name-box {
+    background: rgba(255,245,247,0.05);
+    border: 1px solid rgba(242,196,206,0.18);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+  }
+  .name-emoji { font-size: 3.5rem; display: block; margin-bottom: 1.2rem;
+    animation: heartbeat 1.4s ease-in-out infinite; }
+  .name-box h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem,5vw,2.8rem);
+    background: linear-gradient(135deg, var(--cream) 30%, var(--blush) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .name-box p { color: rgba(242,196,206,0.7); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.6; }
+  .name-input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(200,116,138,0.4);
+    border-radius: 50px;
+    padding: 0.9rem 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--cream);
+    text-align: center;
+    outline: none;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .name-input::placeholder { color: rgba(242,196,206,0.35); }
+  .name-input:focus { border-color: var(--rose-gold); box-shadow: 0 0 0 3px rgba(200,116,138,0.15); }
+
+  /* ── Scene 1: Hero ── */
+  #scene-1 {
+    background: radial-gradient(ellipse at 50% 60%, #3a1428 0%, var(--bg-deep) 70%);
+    display: none;
+  }
+  .heartbeat-icon {
+    font-size: 5rem;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    display: block; text-align: center; margin-bottom: 2rem;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.18); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.12); }
+  }
+  .scene-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+    margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    background: linear-gradient(135deg, var(--cream) 30%, var(--blush) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 1.5rem;
+  }
+  .intro-sub {
+    font-size: 1.1rem; color: var(--blush); text-align: center;
+    max-width: 420px; line-height: 1.7; margin-bottom: 3rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose-gold), #a0526a);
+    color: var(--cream); border: none;
+    padding: 1rem 2.8rem; border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-style: italic; cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(200,116,138,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(200,116,138,0.5); }
+
+  /* ── Scene 2: Reasons ── */
+  #scene-2 {
+    background: linear-gradient(180deg, var(--bg-deep) 0%, #210d18 100%);
+    display: none;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 600; text-align: center; color: var(--blush); margin-bottom: 0.75rem;
+  }
+  .scene-desc {
+    color: rgba(242,196,206,0.7); font-size: 0.95rem; text-align: center;
+    margin-bottom: 2.5rem; max-width: 380px; line-height: 1.6;
+  }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem; max-width: 700px; width: 100%; margin-bottom: 2.5rem;
+  }
+  .reason-card {
+    background: rgba(255,245,247,0.06);
+    border: 1px solid rgba(242,196,206,0.15);
+    border-radius: 16px; padding: 1.4rem 1.2rem;
+    text-align: center; cursor: pointer; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .reason-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200,116,138,0.15), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .reason-card:hover::before, .reason-card.lit::before { opacity: 1; }
+  .reason-card.lit { border-color: var(--rose-gold); transform: scale(1.03); }
+  .reason-emoji { font-size: 2rem; display: block; margin-bottom: 0.6rem; }
+  .reason-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream); margin-bottom: 0.3rem; }
+  .reason-text { font-size: 0.82rem; color: rgba(242,196,206,0.65); line-height: 1.5; }
+
+  /* ── Scene 3: Promise ── */
+  #scene-3 {
+    background: radial-gradient(ellipse at 50% 30%, #301220 0%, var(--bg-deep) 75%);
+    display: none;
+  }
+  .promise-letter {
+    background: rgba(255,245,247,0.05);
+    border: 1px solid rgba(242,196,206,0.12);
+    border-radius: 20px; padding: 2.5rem 2rem;
+    max-width: 560px; width: 100%; margin: 2rem 0; position: relative;
+  }
+  .promise-letter::before {
+    content: '"'; font-family: 'Playfair Display', serif;
+    font-size: 8rem; color: var(--rose-gold); opacity: 0.15;
+    position: absolute; top: -1rem; left: 1rem; line-height: 1;
+  }
+  .letter-body {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.05rem; color: var(--soft-white); line-height: 1.85; position: relative; z-index: 1;
+  }
+  .letter-sig { margin-top: 1.5rem; font-family: 'Playfair Display', serif; font-style: italic; color: var(--blush); font-size: 1.1rem; }
+
+  /* ── Scene 4: Forgiveness ── */
+  #scene-4 {
+    background: radial-gradient(ellipse at 50% 50%, #2e1120 0%, var(--bg-deep) 80%);
+    display: none;
+  }
+  .forgive-question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    text-align: center; color: var(--cream); margin-bottom: 0.75rem;
+  }
+  .forgive-sub { color: rgba(242,196,206,0.6); text-align: center; font-size: 0.9rem; margin-bottom: 3rem; }
+  .btn-wrapper {
+    display: flex; gap: 1.5rem; align-items: center;
+    justify-content: center; flex-wrap: wrap;
+    position: relative; min-height: 80px; width: 100%; max-width: 500px;
+  }
+  #btn-yes {
+    background: linear-gradient(135deg, #b85c78, #8a3a55);
+    color: var(--cream); border: none; padding: 1rem 2.5rem; border-radius: 50px;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 25px rgba(184,92,120,0.4);
+  }
+  #btn-yes:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 35px rgba(184,92,120,0.55); }
+  #btn-no {
+    background: transparent; color: rgba(242,196,206,0.5);
+    border: 1px solid rgba(242,196,206,0.25);
+    padding: 0.9rem 2rem; border-radius: 50px; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.15s; position: relative; white-space: nowrap;
+  }
+  .no-counter {
+    font-size: 0.75rem; color: rgba(242,196,206,0.4); text-align: center;
+    margin-top: 1rem; min-height: 1.2em; font-style: italic;
+  }
+
+  /* ── Scene 5: Celebration ── */
+  #scene-5 {
+    background: radial-gradient(ellipse at 50% 40%, #3d1428 0%, var(--bg-deep) 70%);
+    display: none; text-align: center;
+  }
+  .big-heart {
+    font-size: 6rem; display: block; margin-bottom: 1.5rem;
+    animation: pop-in 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+  }
+  @keyframes pop-in {
+    0%   { transform: scale(0); opacity: 0; }
+    70%  { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  .celebrate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    background: linear-gradient(135deg, #f2c4ce, #e8d5f0, #f2c4ce);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .celebrate-msg {
+    font-size: 1rem; color: var(--blush); max-width: 380px;
+    margin: 0 auto 2rem; line-height: 1.7;
+  }
+
+  /* ── SECRET LOVE MESSAGE ── */
+  .secret-unlock-area {
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+  .secret-hint {
+    color: rgba(242,196,206,0.35); font-size: 0.8rem; letter-spacing: 0.1em;
+    cursor: pointer; user-select: none; transition: color 0.3s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .secret-hint:hover { color: rgba(242,196,206,0.7); }
+  .secret-lock { font-size: 1rem; }
+
+  .secret-modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(10,3,8,0.85);
+    z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  .secret-modal-overlay.open { display: flex; }
+  .secret-modal {
+    background: linear-gradient(135deg, #2a0e1a, #1a0a0f);
+    border: 1px solid rgba(200,116,138,0.3);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 460px; width: 90%;
+    text-align: center;
+    position: relative;
+    animation: modal-rise 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  @keyframes modal-rise {
+    from { transform: scale(0.85) translateY(30px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .secret-modal .lock-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .secret-modal h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: var(--blush); margin-bottom: 0.5rem;
+  }
+  .secret-modal p { font-size: 0.85rem; color: rgba(242,196,206,0.55); margin-bottom: 1.5rem; }
+  .pin-dots {
+    display: flex; gap: 0.6rem; justify-content: center; margin-bottom: 1.2rem;
+  }
+  .pin-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(200,116,138,0.5);
+    background: transparent; transition: background 0.2s, border-color 0.2s;
+  }
+  .pin-dot.filled { background: var(--rose-gold); border-color: var(--rose-gold); }
+  .pin-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem; max-width: 240px; margin: 0 auto 1rem;
+  }
+  .pin-key {
+    background: rgba(255,245,247,0.07);
+    border: 1px solid rgba(242,196,206,0.12);
+    border-radius: 12px; padding: 0.9rem;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    color: var(--cream); cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .pin-key:hover { background: rgba(200,116,138,0.2); transform: scale(1.06); }
+  .pin-key:active { transform: scale(0.95); }
+  .pin-error { color: #e8748a; font-size: 0.8rem; min-height: 1.2em; margin-bottom: 0.5rem; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.2rem;
+    background: none; border: none; color: rgba(242,196,206,0.4);
+    font-size: 1.4rem; cursor: pointer;
+  }
+  .modal-close:hover { color: var(--blush); }
+
+  /* Secret message revealed */
+  .secret-msg-reveal {
+    display: none;
+  }
+  .secret-msg-reveal.open { display: block; }
+  .secret-scroll {
+    background: linear-gradient(135deg, #fdf0f4, #f9e4ec);
+    border-radius: 16px; padding: 2rem 1.8rem;
+    color: #4a1a28;
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1rem; line-height: 1.85;
+    position: relative; text-align: left;
+  }
+  .secret-scroll::before {
+    content: '🔓';
+    position: absolute; top: -1rem; left: 50%; transform: translateX(-50%);
+    font-size: 1.5rem;
+  }
+  .secret-scroll-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600; color: #8a3a55;
+    text-align: center; margin-bottom: 1rem; font-style: normal;
+  }
+
+  /* ── Confetti canvas ── */
+  .confetti-hearts {
+    position: fixed; inset: 0; pointer-events: none; z-index: 999;
+  }
+
+  /* ── Progress dots ── */
+  .progress-dots {
+    position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 100;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(242,196,206,0.25); transition: background 0.4s, transform 0.4s;
+  }
+  .dot.active { background: var(--rose-gold); transform: scale(1.5); }
+
+  .flourish {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* highlight name in text */
+  .her-name { color: var(--blush); font-weight: 600; font-style: normal; }
+
+  /* ── SCENE 3.5: Gift Box Scene ── */
+  #scene-gift {
+    background: radial-gradient(ellipse at 50% 45%, #2d0f1f 0%, var(--bg-deep) 72%);
+    display: none;
+    gap: 0;
+  }
+
+  .gift-intro { text-align:center; margin-bottom: 2rem; }
+  .gift-intro .scene-label { display:block; margin-bottom: 0.8rem; }
+
+  .gifts-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    justify-content: center;
+    max-width: 720px;
+    width: 100%;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── Individual gift card ── */
+  .gift-card {
+    position: relative;
+    width: 155px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* The box itself */
+  .gift-box {
+    position: relative;
+    width: 100%;
+    padding-top: 90%;  /* square-ish */
+    border-radius: 16px;
+    overflow: visible;
+    transition: transform 0.2s;
+  }
+  .gift-card:hover .gift-box { transform: translateY(-4px) scale(1.03); }
+  .gift-card.opened .gift-box { transform: scale(0.95); }
+
+  .gift-box-body {
+    position: absolute;
+    inset: 18% 0 0 0;
+    border-radius: 0 0 16px 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    transition: background 0.3s;
+  }
+  .gift-box-lid {
+    position: absolute;
+    top: 0; left: -4%; width: 108%;
+    height: 30%;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Lato', sans-serif;
+    transform-origin: bottom center;
+    transition: transform 0.45s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.3s;
+    z-index: 2;
+  }
+  .gift-card.opened .gift-box-lid {
+    transform: rotateX(-120deg) translateY(-10px);
+    opacity: 0;
+  }
+
+  /* Ribbon vertical */
+  .ribbon-v {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 12%;
+    transform: translateX(-50%);
+    z-index: 1;
+    border-radius: 4px;
+    transition: opacity 0.3s;
+  }
+  /* Ribbon horizontal */
+  .ribbon-h {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 12%;
+    transform: translateY(-50%);
+    z-index: 1;
+    border-radius: 4px;
+    transition: opacity 0.3s;
+  }
+  /* Bow */
+  .bow {
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    z-index: 3;
+    transition: transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275), opacity 0.3s;
+  }
+  .gift-card.opened .bow {
+    transform: translateX(-50%) translateY(-30px) scale(1.3);
+    opacity: 0;
+  }
+
+  /* Sparkle burst on open */
+  .gift-sparks {
+    position: absolute;
+    top: 30%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: none;
+    white-space: nowrap;
+  }
+  .gift-card.opened .gift-sparks {
+    animation: spark-burst 0.7s ease-out forwards;
+  }
+  @keyframes spark-burst {
+    0%   { opacity: 1; transform: translate(-50%,-50%) scale(0.5); }
+    60%  { opacity: 1; transform: translate(-50%,-80%) scale(1.3); }
+    100% { opacity: 0; transform: translate(-50%,-110%) scale(1); }
+  }
+
+  /* Label below gift */
+  .gift-label {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    color: var(--blush);
+    font-style: italic;
+    transition: color 0.3s;
+  }
+  .gift-card.opened .gift-label { color: var(--rose-gold); font-weight: 600; }
+
+  /* Tap hint */
+  .tap-hint {
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    color: rgba(242,196,206,0.3);
+    text-align: center; margin-top: 0.3rem;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+  }
+  .gift-card.opened .tap-hint { opacity: 0; }
+
+  /* ── Gift message modal ── */
+  .gift-modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(10,3,8,0.88);
+    z-index: 300;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+    padding: 1rem;
+  }
+  .gift-modal-overlay.open { display: flex; }
+  .gift-modal {
+    background: linear-gradient(145deg, #2e1020, #1a0a0f);
+    border: 1px solid rgba(200,116,138,0.3);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    max-width: 420px; width: 100%;
+    text-align: center;
+    position: relative;
+    animation: modal-rise 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .gift-modal-emoji {
+    font-size: 3.5rem; display: block;
+    margin-bottom: 1rem;
+    animation: pop-in 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+  .gift-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--blush);
+    margin-bottom: 0.5rem;
+  }
+  .gift-modal-divider {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    margin: 0.75rem auto 1.2rem;
+  }
+  .gift-modal-msg {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1rem;
+    color: var(--soft-white); line-height: 1.8;
+  }
+  .gift-modal-close {
+    margin-top: 1.8rem;
+    background: linear-gradient(135deg, var(--rose-gold), #a0526a);
+    color: var(--cream); border: none;
+    padding: 0.85rem 2.2rem; border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-style: italic; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(200,116,138,0.35);
+    transition: transform 0.2s;
+  }
+  .gift-modal-close:hover { transform: scale(1.04); }
+
+  .gift-progress-bar {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: rgba(242,196,206,0.45);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    .promise-letter { padding: 1.8rem 1.3rem; }
+    .reasons-grid { grid-template-columns: 1fr 1fr; }
+    .name-box { padding: 2rem 1.5rem; }
+    .gift-card { width: 130px; }
+    .gifts-row { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Butterfly canvas (replaces petal canvas) -->
+<canvas id="butterfly-canvas"></canvas>
+
+<!-- Confetti canvas -->
+<canvas class="confetti-hearts" id="confetti-canvas"></canvas>
+
+<!-- Progress dots (scenes 1-5, not 0) -->
+<nav class="progress-dots" id="progress-dots" style="display:none">
+  <div class="dot active" data-scene="1"></div>
+  <div class="dot" data-scene="2"></div>
+  <div class="dot" data-scene="3"></div>
+  <div class="dot" data-scene="gift"></div>
+  <div class="dot" data-scene="4"></div>
+  <div class="dot" data-scene="5"></div>
+</nav>
+
+<!-- ═══ SCENE 0: Name Entry ═══ -->
+<section class="scene" id="scene-0">
+  <div class="name-box">
+    <span class="name-emoji">💌</span>
+    <h1>Before We Begin…</h1>
+    <p>Enter her name so this apology feels truly personal — made just for her. 🥺</p>
+    <input class="name-input" id="name-input" type="text" placeholder="Her name…" maxlength="20"
+      onkeydown="if(event.key==='Enter') startJourney()" />
+    <button class="btn-primary" onclick="startJourney()" style="width:100%">
+      💗 Open My Heart
+    </button>
+  </div>
+</section>
+
+<!-- ═══ SCENE 1: Hero ═══ -->
+<section class="scene" id="scene-1" style="display:none">
+  <span class="scene-label">A message, just for you</span>
+  <span class="heartbeat-icon">💗</span>
+  <h1>I'm Sorry,<br><em id="name-hero" style="font-style:italic;">My Love</em></h1>
+  <p class="intro-sub" id="intro-sub-text">
+    I know words aren't always enough — but I hope this small, honest note shows you how much you mean to me.
+  </p>
+  <button class="btn-primary" onclick="goToScene(2)">Read my reasons →</button>
+</section>
+
+<!-- ═══ SCENE 2: Reasons ═══ -->
+<section class="scene" id="scene-2" style="display:none">
+  <span class="scene-label">Why I'm sorry</span>
+  <h2>I Was Wrong</h2>
+  <div class="flourish"></div>
+  <p class="scene-desc" id="scene2-desc">I've thought about this carefully. Here's what I'm truly sorry for — click each one.</p>
+  <div class="reasons-grid">
+    <div class="reason-card" onclick="this.classList.toggle('lit')">
+      <span class="reason-emoji">😔</span>
+      <div class="reason-title">For hurting you</div>
+      <div class="reason-text">My words or actions caused you pain, and that's the last thing I ever want.</div>
+    </div>
+    <div class="reason-card" onclick="this.classList.toggle('lit')">
+      <span class="reason-emoji">🤐</span>
+      <div class="reason-title">For not listening</div>
+      <div class="reason-text">You deserved my full attention and I didn't give it the way I should have.</div>
+    </div>
+    <div class="reason-card" onclick="this.classList.toggle('lit')">
+      <span class="reason-emoji">💔</span>
+      <div class="reason-title">For making you doubt us</div>
+      <div class="reason-text">You should never have to question how much I love and cherish you.</div>
+    </div>
+    <div class="reason-card" onclick="this.classList.toggle('lit')">
+      <span class="reason-emoji">🌧️</span>
+      <div class="reason-title">For ruining the moment</div>
+      <div class="reason-text">I know it cast a shadow where there should only be sunshine.</div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="goToScene(3)">Read what I promise →</button>
+</section>
+
+<!-- ═══ SCENE 3: Promise ═══ -->
+<section class="scene" id="scene-3" style="display:none">
+  <span class="scene-label">From my heart</span>
+  <h2>My Promise to You</h2>
+  <div class="flourish"></div>
+  <div class="promise-letter">
+    <p class="letter-body" id="letter-body">
+      My love, I know an apology is only as good as the change that follows it.
+      So here is what I promise you, not just in this moment, but every day after:<br><br>
+      I promise to listen more — really listen — before I speak.
+      I promise to choose <em>us</em> over being right.
+      I promise to hold your feelings with the care they deserve,
+      because <em>you</em> deserve nothing less than everything I've got.<br><br>
+      You are the best thing in my life, and I never want my mistakes
+      to make you feel any less than the absolute treasure you are.
+    </p>
+    <p class="letter-sig" id="letter-sig">— Yours, always ♡</p>
+  </div>
+  <button class="btn-primary" onclick="goToScene('gift')">I have something for you →</button>
+</section>
+
+<!-- ═══ SCENE GIFT: Clickable Gifts ═══ -->
+<section class="scene" id="scene-gift" style="display:none">
+  <div class="gift-intro">
+    <span class="scene-label">Little surprises for you</span>
+    <h2>Open Each Gift 🎁</h2>
+    <div class="flourish"></div>
+    <p class="scene-desc" id="gift-scene-desc">Each box holds a message from my heart. Tap them all to open! 💕</p>
+  </div>
+
+  <div class="gifts-row">
+
+    <!-- Gift 1 -->
+    <div class="gift-card" id="gift-1" onclick="openGift(1)">
+      <div class="gift-box" style="perspective:300px">
+        <div class="gift-box-body" style="background:linear-gradient(145deg,#b5445e,#8a2a45)">🌹</div>
+        <div class="gift-box-lid"  style="background:linear-gradient(145deg,#d4607a,#b5445e)">✦ OPEN ✦</div>
+        <div class="ribbon-v"      style="background:rgba(255,220,230,0.35)"></div>
+        <div class="ribbon-h"      style="background:rgba(255,220,230,0.35)"></div>
+        <div class="bow">🎀</div>
+        <div class="gift-sparks">✨💗✨</div>
+      </div>
+      <div class="gift-label">My Apology</div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+    <!-- Gift 2 -->
+    <div class="gift-card" id="gift-2" onclick="openGift(2)">
+      <div class="gift-box" style="perspective:300px">
+        <div class="gift-box-body" style="background:linear-gradient(145deg,#7a4a9e,#5a2a7e)">💜</div>
+        <div class="gift-box-lid"  style="background:linear-gradient(145deg,#9a6abe,#7a4a9e)">✦ OPEN ✦</div>
+        <div class="ribbon-v"      style="background:rgba(232,213,240,0.35)"></div>
+        <div class="ribbon-h"      style="background:rgba(232,213,240,0.35)"></div>
+        <div class="bow">🎀</div>
+        <div class="gift-sparks">💜✨💜</div>
+      </div>
+      <div class="gift-label">My Promise</div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+    <!-- Gift 3 -->
+    <div class="gift-card" id="gift-3" onclick="openGift(3)">
+      <div class="gift-box" style="perspective:300px">
+        <div class="gift-box-body" style="background:linear-gradient(145deg,#c47820,#a05010)">🌟</div>
+        <div class="gift-box-lid"  style="background:linear-gradient(145deg,#e49840,#c47820)">✦ OPEN ✦</div>
+        <div class="ribbon-v"      style="background:rgba(255,240,200,0.35)"></div>
+        <div class="ribbon-h"      style="background:rgba(255,240,200,0.35)"></div>
+        <div class="bow">🎀</div>
+        <div class="gift-sparks">⭐💛⭐</div>
+      </div>
+      <div class="gift-label">Our Memories</div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+    <!-- Gift 4 -->
+    <div class="gift-card" id="gift-4" onclick="openGift(4)">
+      <div class="gift-box" style="perspective:300px">
+        <div class="gift-box-body" style="background:linear-gradient(145deg,#1e7a5a,#0e5a3a)">🌿</div>
+        <div class="gift-box-lid"  style="background:linear-gradient(145deg,#3e9a7a,#1e7a5a)">✦ OPEN ✦</div>
+        <div class="ribbon-v"      style="background:rgba(200,240,220,0.35)"></div>
+        <div class="ribbon-h"      style="background:rgba(200,240,220,0.35)"></div>
+        <div class="bow">🎀</div>
+        <div class="gift-sparks">🌿💚🌿</div>
+      </div>
+      <div class="gift-label">My Heart</div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+    <!-- Gift 5 -->
+    <div class="gift-card" id="gift-5" onclick="openGift(5)">
+      <div class="gift-box" style="perspective:300px">
+        <div class="gift-box-body" style="background:linear-gradient(145deg,#c8748a,#a0526a)">💖</div>
+        <div class="gift-box-lid"  style="background:linear-gradient(145deg,#e894aa,#c8748a)">✦ OPEN ✦</div>
+        <div class="ribbon-v"      style="background:rgba(255,220,230,0.35)"></div>
+        <div class="ribbon-h"      style="background:rgba(255,220,230,0.35)"></div>
+        <div class="bow">🎀</div>
+        <div class="gift-sparks">💖🌸💖</div>
+      </div>
+      <div class="gift-label">Forever Us</div>
+      <div class="tap-hint">tap to open</div>
+    </div>
+
+  </div>
+
+  <p class="gift-progress-bar" id="gift-progress">0 of 5 gifts opened 🎁</p>
+  <button class="btn-primary" id="gift-next-btn" style="opacity:0.35;pointer-events:none;transition:opacity 0.5s"
+    onclick="goToScene(4)">
+    One last thing… →
+  </button>
+</section>
+
+<!-- ═══ GIFT MESSAGE MODAL ═══ -->
+<div class="gift-modal-overlay" id="gift-modal-overlay">
+  <div class="gift-modal">
+    <span class="gift-modal-emoji" id="gm-emoji">🎁</span>
+    <div class="gift-modal-title" id="gm-title">A Gift For You</div>
+    <div class="gift-modal-divider"></div>
+    <p class="gift-modal-msg" id="gm-msg">…</p>
+    <button class="gift-modal-close" onclick="closeGiftModal()">Close 💕</button>
+  </div>
+</div>
+
+<!-- ═══ SCENE 4: Forgiveness ═══ -->
+<section class="scene" id="scene-4" style="display:none">
+  <span class="scene-label">The big question</span>
+  <p class="forgive-question" id="forgive-q">Will you forgive me? 🥺</p>
+  <p class="forgive-sub">Take your time. I'll be right here.</p>
+  <div class="btn-wrapper">
+    <button id="btn-yes" onclick="goToScene(5)">Yes, I forgive you 💕</button>
+    <button id="btn-no" onmouseover="runAway(this)" onclick="runAway(this)">No</button>
+  </div>
+  <p class="no-counter" id="no-counter"></p>
+</section>
+
+<!-- ═══ SCENE 5: Celebration + Secret Unlock ═══ -->
+<section class="scene" id="scene-5" style="display:none; text-align:center;">
+  <span class="big-heart">💖</span>
+  <h2 class="celebrate-title" id="celebrate-title">She said yes!!! 🎉</h2>
+  <div class="flourish"></div>
+  <p class="celebrate-msg" id="celebrate-msg">
+    Thank you for forgiving me, my love. I promise to be better — for you, for us, always.
+    You make every single day worth living. I love you so, so much. 💞
+  </p>
+
+  <!-- SECRET LOVE MESSAGE UNLOCK -->
+  <div class="secret-unlock-area" id="secret-area">
+    <p style="font-size:0.75rem;color:rgba(242,196,206,0.3);margin-bottom:0.6rem;letter-spacing:0.08em;">— psst —</p>
+    <span class="secret-hint" onclick="openSecretModal()">
+      <span class="secret-lock">🔒</span>
+      There's a secret message hidden here…
+    </span>
+  </div>
+
+  <div style="margin-top:2rem">
+    <button class="btn-primary" onclick="restart()">Start over 🌸</button>
+  </div>
+</section>
+
+!-- ═══ SECRET MODAL ═══ -->
+<div class="secret-modal-overlay" id="secret-overlay">
+  <div class="secret-modal">
+    <button class="modal-close" onclick="closeSecretModal()">✕</button>
+
+    <!-- PIN entry view -->
+    <div id="pin-view">
+      <span class="lock-icon">🔐</span>
+      <h3>Secret Love Message</h3>
+      <p>Enter the 4-digit code to unlock a hidden message meant only for her 💕</p>
+      <div class="pin-dots">
+        <div class="pin-dot" id="pd0"></div>
+        <div class="pin-dot" id="pd1"></div>
+        <div class="pin-dot" id="pd2"></div>
+        <div class="pin-dot" id="pd3"></div>
+      </div>
+      <p class="pin-error" id="pin-error"></p>
+      <div class="pin-grid">
+        <button class="pin-key" onclick="pinPress('1')">1</button>
+        <button class="pin-key" onclick="pinPress('2')">2</button>
+        <button class="pin-key" onclick="pinPress('3')">3</button>
+        <button class="pin-key" onclick="pinPress('4')">4</button>
+        <button class="pin-key" onclick="pinPress('5')">5</button>
+        <button class="pin-key" onclick="pinPress('6')">6</button>
+        <button class="pin-key" onclick="pinPress('7')">7</button>
+        <button class="pin-key" onclick="pinPress('8')">8</button>
+        <button class="pin-key" onclick="pinPress('9')">9</button>
+        <button class="pin-key" onclick="pinClear()" style="font-size:0.9rem;color:rgba(242,196,206,0.5)">⌫</button>
+        <button class="pin-key" onclick="pinPress('0')">0</button>
+        <button class="pin-key" onclick="pinSubmit()" style="background:rgba(200,116,138,0.25);color:var(--blush)">✓</button>
+      </div>
+      <p style="font-size:0.75rem;color:rgba(242,196,206,0.25);margin-top:0.5rem">
+        Hint: the day you first met 💫 (or try 1234 😉)
+      </p>
+    </div>
+
+    <!-- Revealed message view -->
+    <div class="secret-msg-reveal" id="secret-reveal">
+      <div class="secret-scroll">
+        <div class="secret-scroll-title" id="secret-title">💌 Only For You, My Love</div>
+        <span id="secret-body">
+          There are things I carry in my heart that I find hard to say out loud —
+          so I wrote them here, locked away, just for you.<br><br>
+          You are the reason I want to be a better person every single day.
+          When I look at you, I see my home. Not a place — a feeling.
+          The warmth I never want to lose.<br><br>
+          I am sorry for making you doubt that for even one second.
+          You deserve someone who shows up for you, and I choose — every day — to be that person.<br><br>
+          I love you more than these words could ever hold. 🌹
+        </span>
+      </div>
+      <button class="btn-primary" onclick="closeSecretModal()" style="margin-top:1.5rem;font-size:0.95rem;padding:0.85rem 2rem;">
+        Close 💕
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════
+//  STATE
+// ════════════════════════════════
+let currentScene = 0;
+let gfName = 'My Love';
+let noCount = 0;
+const SECRET_PIN = '1234';
+let pinInput = '';
+
+const noMessages = [
+  "Are you sure? 🥺",
+  "Please reconsider… 💔",
+  "I love you so much though!",
+  "Give me one more chance? 🙏",
+  "I promise I'll be better!",
+  "The button keeps running… just like my heart runs to you 💗",
+  "Okay the button gives up running now… please? 🥺",
+];
+
+// ════════════════════════════════
+//  NAME ENTRY → START
+// ════════════════════════════════
+function startJourney() {
+  const raw = document.getElementById('name-input').value.trim();
+  gfName = raw.length > 0 ? raw : 'My Love';
+  injectName();
+  document.getElementById('scene-0').style.display = 'none';
+  document.getElementById('scene-1').style.display = 'flex';
+  document.getElementById('progress-dots').style.display = 'flex';
+  currentScene = 1;
+}
+
+function injectName() {
+  // Scene 1
+  document.getElementById('name-hero').textContent = gfName;
+  document.getElementById('intro-sub-text').innerHTML =
+    `I know words aren't always enough — but I hope this small, honest note shows you how much you mean to me, <span class="her-name">${gfName}</span>. 💕`;
+
+  // Scene 2
+  document.getElementById('scene2-desc').innerHTML =
+    `<span class="her-name">${gfName}</span>, I've thought carefully about what I'm truly sorry for — click each one.`;
+
+  // Scene 3 letter
+  document.getElementById('letter-body').innerHTML =
+    `<span class="her-name">${gfName}</span>, I know an apology is only as good as the change that follows it.
+    So here is what I promise you, not just in this moment, but every day after:<br><br>
+    I promise to listen more — really listen — before I speak.
+    I promise to choose <em>us</em> over being right.
+    I promise to hold your feelings with the care they deserve,
+    because <em>you</em>, <span class="her-name">${gfName}</span>, deserve nothing less than everything I've got.<br><br>
+    You are the best thing in my life, and I never want my mistakes
+    to make you feel any less than the absolute treasure you are.`;
+
+  // Scene 4
+  document.getElementById('forgive-q').innerHTML =
+    `<span class="her-name">${gfName}</span>, will you forgive me? 🥺`;
+
+  // Scene 5
+  document.getElementById('celebrate-title').innerHTML =
+    `<span class="her-name">${gfName}</span> said yes!!! 🎉`;
+  document.getElementById('celebrate-msg').innerHTML =
+    `Thank you for forgiving me, <span class="her-name">${gfName}</span>. I promise to be better — for you, for us, always.
+    You make every single day worth living. I love you so, so much. 💞`;
+
+  // Secret modal
+  document.getElementById('secret-title').innerHTML =
+    `💌 Only For You, <span class="her-name">${gfName}</span>`;
+  document.getElementById('secret-body').innerHTML =
+    `There are things I carry in my heart that I find hard to say out loud —
+    so I wrote them here, locked away, just for you, <span class="her-name">${gfName}</span>.<br><br>
+    You are the reason I want to be a better person every single day.
+    When I look at you, I see my home. Not a place — a feeling.
+    The warmth I never want to lose.<br><br>
+    I am sorry for making you doubt that for even one second.
+    You deserve someone who shows up for you, and I choose — every day — to be that person.<br><br>
+    I love you more than these words could ever hold, <span class="her-name">${gfName}</span>. 🌹`;
+
+  // Gift scene
+  document.getElementById('gift-scene-desc').innerHTML =
+    `Each box holds a message from my heart, <span class="her-name">${gfName}</span>. Tap them all to open! 💕`;
+}
+
+// ════════════════════════════════
+//  SCENE NAVIGATION
+// ════════════════════════════════
+function goToScene(n) {
+  const prevId = currentScene === 0 ? 'scene-0' : (currentScene === 'gift' ? 'scene-gift' : 'scene-' + currentScene);
+  const el = document.getElementById(prevId);
+  if (el) el.style.display = 'none';
+  const nextId = n === 'gift' ? 'scene-gift' : 'scene-' + n;
+  const next = document.getElementById(nextId);
+  if (next) next.style.display = 'flex';
+  document.querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+  const dot = document.querySelector('.dot[data-scene="' + n + '"]');
+  if (dot) dot.classList.add('active');
+  currentScene = n;
+  window.scrollTo(0,0);
+  if (n === 5) startConfetti();
+}
+
+function restart() {
+  stopConfetti();
+  noCount = 0; pinInput = '';
+  document.getElementById('no-counter').textContent = '';
+  resetNoBtn();
+  closeSecretModal();
+  closeGiftModal();
+  resetGifts();
+  // reset pin UI
+  document.getElementById('pin-view').style.display = 'block';
+  document.getElementById('secret-reveal').classList.remove('open');
+  updatePinDots();
+
+  // hide current scene
+  const prevId = currentScene === 0 ? 'scene-0' : (currentScene === 'gift' ? 'scene-gift' : 'scene-' + currentScene);
+  const el = document.getElementById(prevId);
+  if (el) el.style.display = 'none';
+
+  document.getElementById('progress-dots').style.display = 'none';
+  document.getElementById('scene-0').style.display = 'flex';
+  document.getElementById('name-input').value = '';
+  currentScene = 0;
+}
+
+// ════════════════════════════════
+//  RUNAWAY NO BUTTON
+// ════════════════════════════════
+function runAway(btn) {
+  noCount++;
+  const wrapper = document.querySelector('.btn-wrapper');
+  const wRect = wrapper.getBoundingClientRect();
+  const maxX = Math.max(0, wRect.width - btn.offsetWidth - 20);
+  const x = Math.floor(Math.random() * maxX);
+  const y = (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random() * 45);
+  btn.style.position = 'relative';
+  btn.style.left = (x - btn.offsetLeft + 10) + 'px';
+  btn.style.top  = y + 'px';
+  const idx = Math.min(noCount - 1, noMessages.length - 1);
+  document.getElementById('no-counter').textContent = noMessages[idx];
+}
+function resetNoBtn() {
+  const btn = document.getElementById('btn-no');
+  btn.style.left = '0px'; btn.style.top = '0px';
+}
+
+// ════════════════════════════════
+//  SECRET PIN MODAL
+// ════════════════════════════════
+function openSecretModal() {
+  document.getElementById('secret-overlay').classList.add('open');
+}
+function closeSecretModal() {
+  document.getElementById('secret-overlay').classList.remove('open');
+}
+
+function pinPress(d) {
+  if (pinInput.length >= 4) return;
+  pinInput += d;
+  updatePinDots();
+  document.getElementById('pin-error').textContent = '';
+  if (pinInput.length === 4) setTimeout(pinSubmit, 300);
+}
+function pinClear() {
+  pinInput = pinInput.slice(0, -1);
+  updatePinDots();
+  document.getElementById('pin-error').textContent = '';
+}
+function updatePinDots() {
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById('pd' + i);
+    if (el) el.classList.toggle('filled', i < pinInput.length);
+  }
+}
+function pinSubmit() {
+  if (pinInput === SECRET_PIN) {
+    document.getElementById('pin-view').style.display = 'none';
+    document.getElementById('secret-reveal').classList.add('open');
+  } else {
+    document.getElementById('pin-error').textContent = 'Wrong code… try again 💔';
+    pinInput = '';
+    updatePinDots();
+  }
+}
+
+// ════════════════════════════════
+//  BUTTERFLY CANVAS
+// ════════════════════════════════
+const bCanvas = document.getElementById('butterfly-canvas');
+const bCtx = bCanvas.getContext('2d');
+let butterflies = [];
+
+function resizeB() {
+  bCanvas.width  = window.innerWidth;
+  bCanvas.height = window.innerHeight;
+}
+resizeB();
+window.addEventListener('resize', resizeB);
+
+// Draw a simple SVG-style butterfly using canvas arcs
+function drawButterfly(ctx, x, y, size, flapT, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y);
+
+  const flap = Math.sin(flapT) * 0.8; // -0.8 to 0.8 wing squeeze
+
+  // Left wings
+  ctx.save();
+  ctx.scale(flap, 1);
+
+  // upper left wing
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-size*1.4, -size*0.5, -size*1.8, size*0.8, -size*0.1, size*0.4);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(242,196,206,0.55)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(200,116,138,0.3)';
+  ctx.lineWidth = 0.5;
+  ctx.stroke();
+
+  // lower left wing
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-size*1.1, size*0.6, -size*1.0, size*1.4, -size*0.05, size*0.5);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(232,213,240,0.45)';
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Right wings (mirror)
+  ctx.save();
+  ctx.scale(-flap, 1);
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-size*1.4, -size*0.5, -size*1.8, size*0.8, -size*0.1, size*0.4);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(242,196,206,0.55)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(200,116,138,0.3)';
+  ctx.lineWidth = 0.5;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.bezierCurveTo(-size*1.1, size*0.6, -size*1.0, size*1.4, -size*0.05, size*0.5);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(232,213,240,0.45)';
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // Body
+  ctx.beginPath();
+  ctx.ellipse(0, size*0.25, size*0.12, size*0.55, 0, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(200,116,138,0.5)';
+  ctx.fill();
+
+  ctx.restore();
+}
+
+for (let i = 0; i < 14; i++) {
+  butterflies.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: 8 + Math.random() * 10,
+    alpha: 0.25 + Math.random() * 0.35,
+    speedX: (Math.random() - 0.5) * 0.7,
+    speedY: -0.2 - Math.random() * 0.5,
+    flapSpeed: 0.08 + Math.random() * 0.08,
+    flapT: Math.random() * Math.PI * 2,
+    driftX: (Math.random() - 0.5) * 0.3,
+    driftPhase: Math.random() * Math.PI * 2,
+  });
+}
+
+let bFrame = 0;
+function animateButterflies() {
+  bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+  bFrame++;
+  butterflies.forEach(b => {
+    b.flapT += b.flapSpeed;
+    b.driftPhase += 0.01;
+    b.x += b.speedX + Math.sin(b.driftPhase) * b.driftX;
+    b.y += b.speedY;
+    if (b.y < -60) {
+      b.y = bCanvas.height + 20;
+      b.x = Math.random() * bCanvas.width;
+    }
+    if (b.x < -60) b.x = bCanvas.width + 20;
+    if (b.x > bCanvas.width + 60) b.x = -20;
+    drawButterfly(bCtx, b.x, b.y, b.size, b.flapT, b.alpha);
+  });
+  requestAnimationFrame(animateButterflies);
+}
+animateButterflies();
+
+// ════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════
+const confettiCanvas = document.getElementById('confetti-canvas');
+const cCtx = confettiCanvas.getContext('2d');
+let confetti = [], confettiActive = false, confettiRAF;
+
+function startConfetti() {
+  confettiActive = true;
+  confettiCanvas.width  = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+  confetti = [];
+  for (let i = 0; i < 70; i++) {
+    confetti.push({
+      x: Math.random() * window.innerWidth,
+      y: -30 - Math.random() * 500,
+      size: 14 + Math.random() * 18,
+      speed: 1.5 + Math.random() * 2.5,
+      drift: (Math.random() - 0.5) * 1.5,
+      alpha: 0.7 + Math.random() * 0.3,
+      char: ['💗','💕','💖','💝','🦋','🌸','✨'][Math.floor(Math.random()*7)],
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.06,
+    });
+  }
+  animateConfetti();
+}
+function animateConfetti() {
+  if (!confettiActive) return;
+  cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  confetti.forEach(c => {
+    c.y += c.speed; c.x += c.drift; c.rotation += c.rotSpeed;
+    if (c.y > confettiCanvas.height + 30) { c.y = -30; c.x = Math.random() * confettiCanvas.width; }
+    cCtx.save();
+    cCtx.globalAlpha = c.alpha;
+    cCtx.font = `${c.size}px serif`;
+    cCtx.translate(c.x, c.y);
+    cCtx.rotate(c.rotation);
+    cCtx.fillText(c.char, 0, 0);
+    cCtx.restore();
+  });
+  confettiRAF = requestAnimationFrame(animateConfetti);
+}
+// ════════════════════════════════
+//  GIFT SCENE
+// ════════════════════════════════
+const GIFT_DATA = [
+  {
+    emoji: '🌹',
+    title: 'My Apology',
+    msg: `I am truly, deeply sorry for the pain I caused you. Not just sorry that you're upset — sorry because I know I was wrong, and you deserve so much better than what I gave you in that moment.`
+  },
+  {
+    emoji: '💜',
+    title: 'My Promise',
+    msg: `I promise to never let my pride get in the way of your feelings again. I choose you — every single day — over being right, over stubbornness, over anything. Always you.`
+  },
+  {
+    emoji: '🌟',
+    title: 'Our Memories',
+    msg: `Every laugh we've shared, every moment we've built together — I hold all of it so carefully. I never want a fight to overshadow how beautiful our story truly is.`
+  },
+  {
+    emoji: '💚',
+    title: 'My Heart',
+    msg: `You have my whole heart. Not a part of it — all of it. And when I hurt you, I hurt myself too, because you are home to me. I am so sorry for making that home feel unsafe.`
+  },
+  {
+    emoji: '💖',
+    title: 'Forever Us',
+    msg: `No argument, no mistake, no bad day will ever change how madly in love with you I am. You are my forever, and I will spend every day making sure you feel that. I love you so much.`
+  },
+];
+
+let giftsOpened = new Set();
+
+function openGift(n) {
+  const card = document.getElementById('gift-' + n);
+  if (!card) return;
+  // Mark opened
+  card.classList.add('opened');
+  giftsOpened.add(n);
+
+  // Show modal after lid animation
+  setTimeout(() => showGiftModal(n), 350);
+
+  // Update progress
+  const total = 5;
+  const count = giftsOpened.size;
+  const bar = document.getElementById('gift-progress');
+  if (bar) bar.textContent = `${count} of ${total} gifts opened 🎁`;
+
+  // Unlock next btn when all opened
+  if (count === total) {
+    const btn = document.getElementById('gift-next-btn');
+    if (btn) { btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; }
+    if (bar) bar.innerHTML = `All gifts opened! 🎉 <span style="color:var(--rose-gold)">You're amazing.</span>`;
+  }
+}
+
+function showGiftModal(n) {
+  const d = GIFT_DATA[n - 1];
+  const name = gfName && gfName !== 'My Love' ? `, <span style="color:#c8748a">${gfName}</span>` : '';
+  document.getElementById('gm-emoji').textContent = d.emoji;
+  document.getElementById('gm-title').innerHTML = d.title + name;
+  document.getElementById('gm-msg').textContent = d.msg;
+  document.getElementById('gift-modal-overlay').classList.add('open');
+}
+
+function closeGiftModal() {
+  document.getElementById('gift-modal-overlay').classList.remove('open');
+}
+
+function resetGifts() {
+  giftsOpened.clear();
+  for (let i = 1; i <= 5; i++) {
+    const c = document.getElementById('gift-' + i);
+    if (c) c.classList.remove('opened');
+  }
+  const bar = document.getElementById('gift-progress');
+  if (bar) bar.textContent = '0 of 5 gifts opened 🎁';
+  const btn = document.getElementById('gift-next-btn');
+  if (btn) { btn.style.opacity = '0.35'; btn.style.pointerEvents = 'none'; }
+}
+
+function stopConfetti() {
+  confettiActive = false;
+  cancelAnimationFrame(confettiRAF);
+  cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+}
+</script>
+</body>
+</html>
